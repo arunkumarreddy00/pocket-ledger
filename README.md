@@ -135,3 +135,14 @@ python -m pytest
 ```
 
 Tests use a temporary data file so they do not read or change your real ledger.
+
+## GitHub automations
+
+- **CI** runs the test suite on pushes to `main`, pull requests, or manually.
+  It checks Python 3.8, 3.11, and 3.14.
+- **Releases** are built automatically when a version tag such as `v0.2.0` is
+  pushed. The workflow attaches the source archive and wheel to a GitHub
+  release. Update the version in `pyproject.toml` and
+  `src/expense_tracker/__init__.py` before creating a release tag.
+- **Dependabot** checks weekly for updates to Python packages and GitHub
+  Actions.
